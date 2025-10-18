@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo Musical Interativo</title>
+<style>
+body { font-family: Arial, sans-serif; background: linear-gradient(to right, #ffecd2, #fcb69f); color: #333; text-align: center; padding: 20px; }
+h1 { color: #d35400; }
+button { background-color: #e67e22; color: white; border: none; padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; border-radius: 8px; }
+button:hover { background-color: #d35400; }
+#caça-palavras { margin: 20px auto; display: grid; grid-template-columns: repeat(10, 40px); gap: 5px; justify-content: center; }
+.celula { width: 40px; height: 40px; background-color: #f1c40f; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; border-radius: 5px; }
+#quiz { margin-top: 20px; }
+audio { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>🎵 Jogo Musical: Sertanejo, Tango e Bolero 🎵</h1>
+
+<h2>Caça-palavras</h2>
+<p>Clique nas letras (em linha reta) para selecionar as palavras:</p>
+<div id="caça-palavras"></div>
+<button onclick="mostrarRespostas()">Conferir Respostas</button>
+
+<div id="quiz">
+<h2>Quiz</h2>
+<p>1. Qual gênero musical é tipicamente brasileiro? <br>
+<button onclick="alert('Correto!')">a) Sertanejo</button>
+<button onclick="alert('Errado')">b) Tango</button>
+<button onclick="alert('Errado')">c) Bolero</button>
+</p>
+<p>2. Qual gênero é originário da Argentina? <br>
+<button onclick="alert('Errado')">a) Sertanejo</button>
+<button onclick="alert('Correto!')">b) Tango</button>
+<button onclick="alert('Errado')">c) Bolero</button>
+</p>
+</div>
+
+<h2>Trilha sonora</h2>
+<p>Clique no botão para ouvir:</p>
+<button onclick="document.getElementById('audio').play()">Ouvir trilha</button>
+<audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const palavras = ["SERTANEJO", "TANGO", "BOLERO"];
+const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const grid = document.getElementById('caça-palavras');
+
+// Criar grid de caça-palavras
+for (let i = 0; i < 100; i++) {
+    let celula = document.createElement('div');
+    celula.classList.add('celula');
+    celula.textContent = letras[Math.floor(Math.random()*letras.length)];
+    grid.appendChild(celula);
+}
+
+function mostrarRespostas(){
+    alert("Palavras: " + palavras.join(", "));
+}
+</script>
+
+</body>
+</html>
